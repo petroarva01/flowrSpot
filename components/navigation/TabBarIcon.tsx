@@ -1,9 +1,19 @@
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
+import { Image, ImageSourcePropType, StyleSheet } from "react-native";
+import React from "react";
 
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { type IconProps } from '@expo/vector-icons/build/createIconSet';
-import { type ComponentProps } from 'react';
-
-export function TabBarIcon({ style, ...rest }: IconProps<ComponentProps<typeof Ionicons>['name']>) {
-  return <Ionicons size={28} style={[{ marginBottom: -3 }, style]} {...rest} />;
+interface Props {
+  source: ImageSourcePropType;
 }
+const TabBarIcon = ({ source }: Props) => {
+  return <Image source={source} style={styles.icon} />;
+};
+
+const styles = StyleSheet.create({
+  icon: {
+    width: 30,
+    height: 30,
+    marginTop: 11,
+  },
+});
+
+export default TabBarIcon;
