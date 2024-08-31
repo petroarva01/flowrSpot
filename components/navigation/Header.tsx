@@ -7,6 +7,8 @@ import {
   TouchableOpacity,
 } from "react-native";
 import React from "react";
+import { useRouter } from "expo-router";
+import { IMAGES } from "@/constants/Images";
 
 interface Props {
   visible: boolean;
@@ -16,14 +18,19 @@ interface Props {
 }
 
 const Header = ({ visible, source, style, link }: Props) => {
+  const router = useRouter();
+
+  const handleOnPress = () => {
+    source === IMAGES.PL_ICON_BACK
+      ? router.back()
+      : router.navigate("/(tabs)/drawer");
+  };
+
   if (!visible) return;
 
   if (link) {
     return (
-      <TouchableOpacity
-        onPress={() => console.log("yaay clicked")}
-        hitSlop={styles.hitSlop}
-      >
+      <TouchableOpacity onPress={handleOnPress} hitSlop={styles.hitSlop}>
         <Image source={source} style={style} />
       </TouchableOpacity>
     );

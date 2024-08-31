@@ -1,25 +1,35 @@
-import Header from "@/components/navigation/header/Header";
+import Header from "@/components/navigation/Header";
 import TabBarIcon from "@/components/navigation/TabBarIcon";
 import { COLORS } from "@/constants/Colors";
 import { IMAGES } from "@/constants/Images";
 import { SCREENS } from "@/constants/Screens";
-import { Tabs } from "expo-router";
+import { Tabs, useSegments } from "expo-router";
 import React from "react";
 import { StyleSheet, Platform } from "react-native";
 
 export default function TabLayout() {
+  const segments = useSegments();
+
   return (
     <Tabs
       screenOptions={{
         headerStyle: styles.header,
-        headerLeft: () => (
-          <Header
-            source={IMAGES.PL_ICON_DOTS}
-            visible={Platform.OS === "android"}
-            style={styles.dotsIconAndroid}
-            link
-          />
-        ),
+        headerLeft: () =>
+          Platform.OS === "android" ? (
+            <Header
+              source={IMAGES.PL_ICON_DOTS}
+              visible={Platform.OS === "android"}
+              style={styles.dotsIconAndroid}
+              link
+            />
+          ) : (
+            <Header
+              source={IMAGES.PL_ICON_BACK}
+              visible={segments[1] === "drawer"}
+              style={styles.dotsIconAndroid}
+              link
+            />
+          ),
         headerRight: () => (
           <Header
             source={IMAGES.PL_ICON_DOTS}
@@ -61,6 +71,12 @@ export default function TabLayout() {
         options={{
           title: "",
           tabBarIcon: () => <TabBarIcon source={IMAGES.TAB_COMMENT_ICON} />,
+        }}
+      />
+      <Tabs.Screen
+        name={SCREENS.CUSTOM_DRAWER_NAVIGATOR}
+        options={{
+          href: null,
         }}
       />
     </Tabs>
