@@ -1,12 +1,37 @@
+import Header from "@/components/navigation/header/Header";
 import TabBarIcon from "@/components/navigation/TabBarIcon";
+import { COLORS } from "@/constants/Colors";
 import { IMAGES } from "@/constants/Images";
 import { SCREENS } from "@/constants/Screens";
 import { Tabs } from "expo-router";
 import React from "react";
+import { StyleSheet, Platform } from "react-native";
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{}}>
+    <Tabs
+      screenOptions={{
+        headerStyle: styles.header,
+        headerLeft: () => (
+          <Header
+            source={IMAGES.PL_ICON_DOTS}
+            visible={Platform.OS === "android"}
+            style={styles.dotsIconAndroid}
+            link
+          />
+        ),
+        headerRight: () => (
+          <Header
+            source={IMAGES.PL_ICON_DOTS}
+            visible={Platform.OS === "ios"}
+            style={styles.dotsIconIOS}
+            link
+          />
+        ),
+        headerTitle: () => <Header source={IMAGES.PL_LOGO} visible />,
+        headerTitleAlign: "center",
+      }}
+    >
       <Tabs.Screen
         name={SCREENS.HOME_SCREEN}
         options={{
@@ -41,3 +66,17 @@ export default function TabLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  header: {
+    backgroundColor: COLORS.COLOR_WHITE,
+  },
+
+  dotsIconIOS: {
+    marginRight: 23,
+  },
+
+  dotsIconAndroid: {
+    marginLeft: 22,
+  },
+});
