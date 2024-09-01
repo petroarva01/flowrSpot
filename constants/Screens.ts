@@ -12,4 +12,6 @@ export enum SCREENS {
   SETTINGS_SCREEN = "settings",
   LOGIN_SCREEN = "login",
   REGISTER_SCREEN = "register",
+
+  FLOWER_DETAILS_SCREEN = "flowerDetails",
 }

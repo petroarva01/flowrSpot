@@ -7,4 +7,8 @@ export enum COLORS {
 
   COLOR_GRAY_DARK = "#949EA0",
   COLOR_GRAY_LIGHT = "#D4D8D9",
+
+  BLACK_OPACITY_0 = "rgba(0, 0, 0, 0)",
+  BLACK_OPACITY_5 = "rgba(0, 0, 0, 0.5)",
+  BLACK_OPACITY_7 = "rgba(0, 0, 0, 0.7)",
 }
