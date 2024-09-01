@@ -1,3 +1,4 @@
+import SearchSection from "@/components/homeSearch/SearchSection";
 import Spinner from "@/components/Spinner";
 import { COLORS } from "@/constants/Colors";
 import { FONTS } from "@/constants/Fonts";
@@ -5,7 +6,7 @@ import { IMAGES } from "@/constants/Images";
 import { getFlowers } from "@/redux/actions/FlowerActions";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks/hooks";
 import { useEffect } from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, StyleSheet } from "react-native";
 
 export default function HomeScreen() {
   const dispatch = useAppDispatch();
@@ -22,16 +23,15 @@ export default function HomeScreen() {
   }
 
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: COLORS.COLOR_WHITE,
-      }}
-    >
-      <Text style={{ fontFamily: FONTS.UBUNTU_REGULAR }}>Home Screen</Text>
-      <Image source={IMAGES.PL_LOGO} />
+    <View style={styles.container}>
+      <SearchSection />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.COLOR_WHITE,
+  },
+});
