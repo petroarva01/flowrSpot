@@ -37,7 +37,11 @@ const SearchSection = () => {
           cursorColor={COLORS.COLOR_PRIMARY}
         />
         <TouchableOpacity onPress={() => dispatch(searchFlowers(searchValue))}>
-          <Image source={IMAGES.SEARCH_ICON} style={styles.searchIcon} />
+          <Image
+            source={IMAGES.SEARCH_ICON}
+            style={styles.searchIcon}
+            testID="search"
+          />
         </TouchableOpacity>
       </View>
     </ImageBackground>
