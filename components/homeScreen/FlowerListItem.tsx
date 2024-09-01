@@ -1,4 +1,5 @@
 import {
+  Image,
   ImageBackground,
   Platform,
   Pressable,
@@ -12,6 +13,7 @@ import { COLORS } from "@/constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
 import { FONTS } from "@/constants/Fonts";
 import { Link } from "expo-router";
+import { IMAGES } from "@/constants/Images";
 
 interface Props {
   item: Flower;
@@ -40,13 +42,21 @@ const FlowerListItem = ({ item }: Props) => {
             colors={[COLORS.BLACK_OPACITY_0, COLORS.BLACK_OPACITY_7]}
             style={styles.linearContainer}
           >
-            <Text style={styles.title}>{item.name}</Text>
-            <Text style={styles.subTitle}>{item.latin_name}</Text>
+            <View style={styles.itemContainer}>
+              <View style={styles.iconContainer}>
+                <Image source={IMAGES.STAR_ICON} />
+              </View>
 
-            <View style={styles.sightings}>
-              <Text style={styles.sightingsTitle}>
-                {item.sightings} sightings
-              </Text>
+              <View style={styles.itemInfoContainer}>
+                <Text style={styles.title}>{item.name}</Text>
+                <Text style={styles.subTitle}>{item.latin_name}</Text>
+
+                <View style={styles.sightings}>
+                  <Text style={styles.sightingsTitle}>
+                    {item.sightings} sightings
+                  </Text>
+                </View>
+              </View>
             </View>
           </LinearGradient>
         </ImageBackground>
@@ -72,6 +82,28 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 5,
+  },
+
+  itemContainer: {
+    justifyContent: "space-between",
+    height: "100%",
+    width: "100%",
+  },
+
+  iconContainer: {
+    alignSelf: "flex-end",
+    alignItems: "center",
+    backgroundColor: COLORS.COLOR_WHITE,
+    paddingVertical: 7.2,
+    paddingHorizontal: 7.2,
+    borderRadius: 100,
+    marginTop: 16,
+    marginRight: 16,
+  },
+
+  itemInfoContainer: {
+    alignItems: "center",
+    marginBottom: 16,
   },
 
   title: {
