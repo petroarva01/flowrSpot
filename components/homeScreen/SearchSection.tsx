@@ -4,14 +4,20 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import { IMAGES } from "@/constants/Images";
 import { COLORS } from "@/constants/Colors";
 import { FONTS } from "@/constants/Fonts";
+import { useAppDispatch } from "@/redux/hooks/hooks";
+import { searchFlowers } from "@/redux/slices/FlowerSlice";
 
 const SearchSection = () => {
+  const [searchValue, setSearchValue] = useState("");
+  const dispatch = useAppDispatch();
+
   return (
     <ImageBackground source={IMAGES.PL_HERO} style={styles.container}>
       <Text style={styles.title}>Discover flowers around you</Text>
@@ -23,12 +29,16 @@ const SearchSection = () => {
 
       <View style={styles.InputContainer}>
         <TextInput
+          onChangeText={setSearchValue}
+          value={searchValue}
           style={styles.searchInput}
           placeholder="Looking for something specific?"
           selectionColor={COLORS.COLOR_PRIMARY}
           cursorColor={COLORS.COLOR_PRIMARY}
         />
-        <Image source={IMAGES.SEARCH_ICON} style={styles.searchIcon} />
+        <TouchableOpacity onPress={() => dispatch(searchFlowers(searchValue))}>
+          <Image source={IMAGES.SEARCH_ICON} style={styles.searchIcon} />
+        </TouchableOpacity>
       </View>
     </ImageBackground>
   );

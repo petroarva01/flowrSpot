@@ -8,7 +8,21 @@ import Spinner from "../Spinner";
 const keyExtractor = (item: Flower) => item.id.toString();
 
 const FlowerList = () => {
-  const { flowers, loading } = useAppSelector((state) => state.flower);
+  const { flowers, loading, searchValue } = useAppSelector(
+    (state) => state.flower
+  );
+
+  const data = searchValue
+    ? flowers?.filter(
+        (item) =>
+          item.name
+            .toLocaleLowerCase()
+            .includes(searchValue.toLocaleLowerCase()) ||
+          item.latin_name
+            .toLocaleLowerCase()
+            .includes(searchValue.toLocaleLowerCase())
+      )
+    : flowers;
 
   if (loading) {
     return <Spinner />;
@@ -16,7 +30,7 @@ const FlowerList = () => {
 
   return (
     <FlatList
-      data={flowers}
+      data={data}
       numColumns={2}
       renderItem={({ item }) => <FlowerListItem item={item} />}
       keyExtractor={keyExtractor}
