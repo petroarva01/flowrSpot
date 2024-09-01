@@ -49,8 +49,10 @@ const FlowerList = () => {
       columnWrapperStyle={styles.columnWrapper}
       showsVerticalScrollIndicator={false}
       onEndReached={handleLoadMore}
-      onEndReachedThreshold={0.8}
-      ListFooterComponent={<Spinner style={styles.spinner} size="large" />}
+      onEndReachedThreshold={0.5}
+      ListFooterComponent={
+        loading ? <Spinner style={styles.spinner} size="large" /> : null
+      }
     />
   );
 };
