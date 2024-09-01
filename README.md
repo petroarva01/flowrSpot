@@ -1,50 +1,62 @@
-# Welcome to your Expo app 👋
+# FlowrSpot Project 🌸
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Description
 
-## Get started
+FlowrSpot is a mobile application designed for flower spotting while hiking, traveling, or exploring. Users can view different flowers, check out their details and sightings, and add their own sightings.
 
-1. Install dependencies
+## Technologies and Libraries
 
+- **React Native Expo**
+- **Redux Toolkit**
+- **Axios**
+
+## Requirements
+
+- **Xcode** for iOS simulator
+- **Android Studio** for Android emulator
+
+## Setup
+
+1. **Install Dependencies:**
    ```bash
    npm install
    ```
+2. **Configure Environment Variables:**
+   - **Create a .env file and copy the values from .env.locale to .env** or create the .env file and add the following variable:
+   ```bash
+   EXPO_PUBLIC_API=https://flowrspot-api.herokuapp.com/api/v1
+   ```
+3. **Start the App:**
 
-2. Start the app
+   - To start the app and open the iOS simulator or Android emulator:
 
    ```bash
-    npx expo start
+   npm run start
    ```
 
-In the output, you'll find options to open the app in a
+   Then press `i` on your keyboard to open the IOS sumulator and `a` to open the Android emulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   Alternatively, you can start the app directly for iOS or Android:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   ```bash
+   npm run ios
+   ```
 
-## Get a fresh project
+   ```bash
+   npm run android
+   ```
 
-When you're ready, run:
+## Running Tests
+
+To run tests, use:
 
 ```bash
-npm run reset-project
+npm run test
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Author
 
-## Learn more
+Petro Arva - Software Engineer
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
++381 66116644 / petroarva33@gmail.com  
+https://www.linkedin.com/in/petroarva
