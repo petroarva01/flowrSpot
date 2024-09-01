@@ -1,9 +1,12 @@
-import { AxiosResponse } from "axios";
+import { AxiosRequestConfig, AxiosResponse } from "axios";
 
 import instance from "./axios-instance";
 
 export type ApiServiceType = {
-  get<Type>(url: string, body?: object): Promise<AxiosResponse<Type>>;
+  get<Type>(
+    url: string,
+    options?: AxiosRequestConfig
+  ): Promise<AxiosResponse<Type>>;
   getById<Type>(url: string, id: number): Promise<AxiosResponse<Type>>;
   put(
     url: string,
@@ -20,8 +23,11 @@ export type ApiServiceType = {
 };
 
 const ApiService: ApiServiceType = {
-  get<Type>(url: string, body?: object): Promise<AxiosResponse<Type>> {
-    return instance.get(url, body);
+  get<Type>(
+    url: string,
+    options?: AxiosRequestConfig
+  ): Promise<AxiosResponse<Type>> {
+    return instance.get(url, options);
   },
 
   getById<Type>(url: string, id: number): Promise<AxiosResponse<Type>> {

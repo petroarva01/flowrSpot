@@ -1,16 +1,20 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { Flower } from "@/models/Flower";
+import { Flower, FlowerPagination } from "@/models/Flower";
 import { getFlowers } from "../actions/FlowerActions";
+import { flowersInitialState } from "@/constants/InitialStates";
 
 export interface FlowerState {
-  flowers: Flower[] | undefined;
+  data: {
+    flowers: Flower[];
+    meta: FlowerPagination;
+  };
   loading: boolean;
   error?: string;
   searchValue: string;
 }
 
 export const initialState: FlowerState = {
-  flowers: [],
+  data: flowersInitialState,
   loading: false,
   error: "",
   searchValue: "",
@@ -26,7 +30,10 @@ export const FlowerSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(getFlowers.fulfilled, (state, action) => {
-      state.flowers = action.payload;
+      state.data = {
+        flowers: [...state.data.flowers, ...action.payload.flowers],
+        meta: action.payload.meta,
+      };
       state.loading = false;
     });
     builder.addCase(getFlowers.pending, (state) => {

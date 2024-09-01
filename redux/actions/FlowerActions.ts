@@ -3,9 +3,9 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const getFlowers = createAsyncThunk(
   "flowers",
-  async (_, { rejectWithValue }) => {
+  async (page: number, { rejectWithValue }) => {
     try {
-      return await FlowerService.getAll();
+      return await FlowerService.getAll(page);
     } catch (error) {
       return rejectWithValue(error);
     }

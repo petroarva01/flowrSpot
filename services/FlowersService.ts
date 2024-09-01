@@ -1,15 +1,20 @@
-import { Flower } from "@/models/Flower";
+import { Flower, FlowerPagination } from "@/models/Flower";
 import ApiService from "./HttpService";
 import { Endpoints } from "@/constants/Endpoints";
 
-interface GetResponse {
+export interface FlowerResponse {
   flowers: Flower[];
+  meta: FlowerPagination;
 }
 
 const FlowerService = {
-  getAll: async () => {
-    const res = await ApiService.get<GetResponse>(Endpoints.FLOWERS);
-    return res.data.flowers;
+  getAll: async (page: number) => {
+    const res = await ApiService.get<FlowerResponse>(Endpoints.FLOWERS, {
+      params: {
+        page,
+      },
+    });
+    return res.data;
   },
 };
 
