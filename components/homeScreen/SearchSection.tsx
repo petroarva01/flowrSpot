@@ -36,6 +36,9 @@ const SearchSection = () => {
           selectionColor={COLORS.COLOR_PRIMARY}
           cursorColor={COLORS.COLOR_PRIMARY}
         />
+
+        {/* If you search empty value it will return all flowers */}
+        {/* Debouncing probably would be the best solution for this one */}
         <TouchableOpacity onPress={() => dispatch(searchFlowers(searchValue))}>
           <Image
             source={IMAGES.SEARCH_ICON}
