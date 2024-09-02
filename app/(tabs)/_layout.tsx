@@ -46,14 +46,28 @@ export default function TabLayout() {
         name={SCREENS.HOME_SCREEN}
         options={{
           title: "",
-          tabBarIcon: () => <TabBarIcon source={IMAGES.TAB_FAVORITES_ICON} />,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              source={
+                focused
+                  ? IMAGES.TAB_FAVORITES_ACTIVE
+                  : IMAGES.TAB_FAVORITES_ICON
+              }
+            />
+          ),
         }}
       />
       <Tabs.Screen
         name={SCREENS.MESSAGES_SCREEN}
         options={{
           title: "",
-          tabBarIcon: () => <TabBarIcon source={IMAGES.TAB_COMMENT_ICON} />,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              source={
+                focused ? IMAGES.TAB_COMMENT_ACTIVE : IMAGES.TAB_COMMENT_ICON
+              }
+            />
+          ),
         }}
       />
 
@@ -61,8 +75,14 @@ export default function TabLayout() {
         name={SCREENS.NEW_SIGHTING_SCREEN}
         options={{
           title: "",
-          tabBarIcon: () => (
-            <TabBarIcon source={IMAGES.TAB_NEW_SIGHTING_ICON} />
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              source={
+                focused
+                  ? IMAGES.TAB_NEW_SIGHTING_ACTIVE
+                  : IMAGES.TAB_NEW_SIGHTING_ICON
+              }
+            />
           ),
         }}
       />
@@ -70,7 +90,11 @@ export default function TabLayout() {
         name={SCREENS.SIGHTING_SCREEN}
         options={{
           title: "",
-          tabBarIcon: () => <TabBarIcon source={IMAGES.TAB_COMMENT_ICON} />,
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon
+              source={focused ? IMAGES.TAB_PIN_ACTIVE : IMAGES.TAB_PIN_ICON}
+            />
+          ),
         }}
       />
       <Tabs.Screen
